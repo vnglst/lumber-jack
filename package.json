@@ -2,41 +2,34 @@
   "name": "lumber-jack",
   "version": "0.1.0",
   "private": true,
-  "dependencies": {
-    "@types/howler": "^2.1.1",
-    "@types/jest": "^24.0.18",
-    "@types/node": "^12.7.5",
-    "@types/react": "^16.9.2",
-    "@types/react-dom": "^16.9.0",
-    "howler": "^2.1.2",
-    "mobx": "^5.13.0",
-    "mobx-react": "^6.1.3",
-    "mobx-state-tree": "^3.14.1",
-    "react": "^16.9.0",
-    "react-dom": "^16.9.0",
-    "react-pose": "^4.0.8",
-    "react-scripts": "^3.1.1",
-    "typescript": "^3.6.3"
-  },
+  "type": "module",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "start": "vite",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
   },
-  "eslintConfig": {
-    "extends": "react-app"
+  "dependencies": {
+    "framer-motion": "^14.14.0",
+    "howler": "^2.2.4",
+    "mobx": "^7.1.8",
+    "mobx-react": "^10.0.4",
+    "mobx-state-tree": "^9.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "devDependencies": {
+    "@types/howler": "^2.2.13",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-build": "^7.4.1",
+    "workbox-window": "^7.4.1"
   }
 }

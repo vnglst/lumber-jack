@@ -17,6 +17,7 @@ export const Tree: React.FC<Props> = ({ tree }) => {
       className="button icon-button tree"
       onClick={e => {
         e.preventDefault();
+        if (tree.isDead) return;
         SoundFx.chop.play();
         tree.chop();
         setTimeout(() => {

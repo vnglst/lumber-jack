@@ -8,10 +8,10 @@ I was very impressed by Mobx State Tree and wrote about my experience with it he
 
 ## Stack
 
-- Create React App
+- Vite
 - TypeScript
 - Mobx State Tree 🎉
-- `react-pose` 🎆
+- `framer-motion` 🎆
 - Howler for sound fx 📢
 
 ## Credits

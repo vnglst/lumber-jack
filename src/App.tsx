@@ -1,18 +1,23 @@
 import React from "react";
-import posed, { PoseGroup } from "react-pose";
-import { observer, inject } from "mobx-react";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
+import { observer } from "mobx-react";
 import * as Buttons from "./components/Buttons";
 import { IGame } from "./models";
 import "./App.css";
 
-const Container = posed.div({
-  enter: { staggerChildren: 10, staggerDirection: -1 }
-});
+const containerVariants: Variants = {
+  enter: { transition: { staggerChildren: 0.01, staggerDirection: -1 } },
+  exit: {}
+};
 
-const P = posed.span({
-  enter: { y: 0, opacity: 1 },
-  exit: { y: -100, opacity: 0 }
-});
+const treeVariants: Variants = {
+  enter: (delay: number) => ({
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.3, delay }
+  }),
+  exit: { y: -100, opacity: 0, transition: { duration: 0.3 } }
+};
 
 interface Props {
   game: IGame;
@@ -21,30 +26,51 @@ interface Props {
 const App: React.FC<Props> = ({ game }) => {
   return (
     <main>
-      <PoseGroup>
-        <Container initialPose="exit" pose="enter" key={game.level}>
-          {game.forest.map((tree, index) => {
-            if (tree.isGone) return <Buttons.Nothing key={index} />;
-            if (tree.isDead && tree.hasDoor)
-              return (
-                <Buttons.Door
-                  startNextLevel={game.startNextLevel}
-                  key={index}
-                />
-              );
-            if (tree.isDead) return <Buttons.Stump tree={tree} key={index} />;
-            return (
-              <P className="animated-tree" key={index}>
-                <Buttons.Tree tree={tree} />
-              </P>
-            );
-          })}
-        </Container>
-      </PoseGroup>
+      <AnimatePresence>
+        <motion.div
+          initial="exit"
+          animate="enter"
+          exit="exit"
+          variants={containerVariants}
+          key={game.level}
+        >
+          {game.forest.map((tree, index) => (
+            <span
+              className={`tree-slot${tree.isDead ? " exiting" : ""}`}
+              key={index}
+            >
+              <AnimatePresence>
+                {tree.isGone ? (
+                  <Buttons.Nothing key="gone" />
+                ) : tree.isDead && tree.hasDoor ? (
+                  <Buttons.Door
+                    startNextLevel={game.startNextLevel}
+                    key="door"
+                  />
+                ) : tree.isDead ? (
+                  <Buttons.Stump tree={tree} key="stump" />
+                ) : (
+                  <motion.span
+                    className="animated-tree"
+                    initial="exit"
+                    animate="enter"
+                    custom={(game.forest.length - 1 - index) * 0.01}
+                    variants={treeVariants}
+                    exit="exit"
+                    key="tree"
+                  >
+                    <Buttons.Tree tree={tree} />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </span>
+          ))}
+        </motion.div>
+      </AnimatePresence>
       <Buttons.Jack level={game.level} />
       <Buttons.Stats wood={game.stats.wood} />
     </main>
   );
 };
 
-export default inject("game")(observer(App));
+export default observer(App);

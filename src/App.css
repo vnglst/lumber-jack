@@ -18,3 +18,15 @@ li {
 .animated-tree {
   display: inline-block;
 }
+
+.tree-slot {
+  display: inline-block;
+  position: relative;
+}
+
+.tree-slot.exiting > .animated-tree {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}

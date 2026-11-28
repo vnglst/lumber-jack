@@ -14,8 +14,9 @@ export const Tree = types
   })
   .actions(self => ({
     chop() {
+      if (self.health <= 5) return;
       self.health -= CHOP_DAMAGE;
-      const game = getParent(self, 2);
+      const game = getParent(self, 2) as IGame;
       if (game.isCleared) self.hasDoor = true; // last tree is always door to next level
       if (self.health <= 5) game.addWood(); // increase user wood
     }
@@ -37,8 +38,8 @@ export const Game = types
     wood: 0,
     level: 0,
   })
-  .actions(self => ({
-    initLevel() {
+  .actions(self => {
+    const initLevel = () => {
       self.forest.length = 0;
       const level = levels[self.level % levels.length];
       const rows = level.split("\n");
@@ -50,16 +51,20 @@ export const Game = types
           if (obj === "*") self.forest.push(Tree.create({ x, y, health: START_HEALTH + self.level * HEALTH_GAIN }));
         });
       });
-    },
-    addWood() {
-      self.wood += 1;
-    },
-    startNextLevel() {
-      self.level += 1;
-      this.initLevel()
-    }
+    };
+
+    return {
+      initLevel,
+      addWood() {
+        self.wood += 1;
+      },
+      startNextLevel() {
+        self.level += 1;
+        initLevel();
+      }
+    };
   })
-  ).views(self => ({
+  .views(self => ({
     get stats() {
       return {
         wood: self.wood
@@ -68,6 +73,6 @@ export const Game = types
     get isCleared() {
       return self.forest.filter(tree => !tree.isDead).length === 0;
     }
-  }))
+  }));
 
 export interface IGame extends Instance<typeof Game> { }
